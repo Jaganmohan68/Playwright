@@ -1,158 +1,108 @@
 
 from playwright.sync_api import sync_playwright
+n=int(input("how many times: "))
 
-with sync_playwright() as p:
+for i in range(n):
+    
+    with sync_playwright() as p:
 
-    # Launch browser
-    browser = p.chromium.launch(headless=False)
-    page = browser.new_page()
+        browser = p.chromium.launch(headless=False)
+        page = browser.new_page()
 
-    # Open practice website
-    page.goto("https://targetqa.com/automation-practice-form")
+        # Open practice website
+        page.goto("https://targetqa.com/automation-practice-form")
 
-    print("\n===== PLAYWRIGHT INTERACTION METHODS =====")
+        # Helper function to observe every action
+        def observe(action_name):
+            print(f"\nPerforming: {action_name}")
+            page.wait_for_timeout(10000)  # Wait 10 seconds
 
-    # =========================================
-    # 1. CLICK METHOD
-    # =========================================
+        print("\n===== PLAYWRIGHT INTERACTION METHODS =====")
 
-    start_button = page.get_by_role(
-        "button",
-        name="Start 2s Async Load",
-        exact=True
-    )
+        # 1. CLICK
+        start_button = page.get_by_role(
+            "button",
+            name="Start 2s Async Load",
+            exact=True
+        )
 
-    start_button.click()
+        start_button.click()
+        observe("Clicking Dynamic Loading button")
 
-    print("1. Click: Dynamic loading button clicked")
+        # 2. FILL
+        full_name = page.get_by_label("Full Name")
 
-    # =========================================
-    # 2. FILL METHOD
-    # =========================================
+        full_name.fill("Jagan Mohan")
+        observe("Filling Full Name")
 
-    full_name = page.get_by_label("Full Name")
+        # 3. PRESS SEQUENTIALLY
+        email = page.get_by_label("Email Address")
 
-    full_name.fill("Jagan Mohan")
+        email.fill("")
+        email.press_sequentially("jagan@example.com")
+        observe("Typing Email character by character")
 
-    print("2. Fill:", full_name.input_value())
+        # 4. CLEAR
+        phone = page.get_by_label("Phone Number")
 
-    # =========================================
-    # 3. PRESS SEQUENTIALLY METHOD
-    # =========================================
+        phone.fill("9876543210")
+        observe("Entering Phone Number")
 
-    email = page.get_by_label("Email Address")
+        phone.clear()
+        observe("Clearing Phone Number")
 
-    email.fill("")
+        # 5. RADIO BUTTON - CHECK
+        male_radio = page.get_by_role(
+            "radio",
+            name="Male",
+            exact=True
+        )
 
-    email.press_sequentially("jagan@example.com")
+        male_radio.check()
+        observe("Selecting Male radio button")
 
-    print("3. Press Sequentially:", email.input_value())
+        # 6. CHECKBOX - CHECK
+        playwright_checkbox = page.get_by_role(
+            "checkbox",
+            name="Playwright",
+            exact=True
+        )
 
-    # =========================================
-    # 4. CLEAR METHOD
-    # =========================================
+        playwright_checkbox.check()
+        observe("Selecting Playwright checkbox")
 
-    phone = page.get_by_label("Phone Number")
+        # 7. CHECKBOX - UNCHECK
+        playwright_checkbox.uncheck()
+        observe("Unselecting Playwright checkbox")
 
-    phone.fill("9876543210")
+        # 8. DROPDOWN - SELECT OPTION
+        country = page.get_by_label("Country")
 
-    print("4. Phone before clear:", phone.input_value())
+        country.select_option(label="India")
+        observe("Selecting India from dropdown")
 
-    phone.clear()
+        # 9. KEYBOARD INTERACTIONS
+        full_name.fill("Jagan")
 
-    print("Phone after clear:", phone.input_value())
+        full_name.press("Control+A")
+        observe("Selecting all text using Ctrl+A")
 
-    # =========================================
-    # 5. RADIO BUTTON - CHECK METHOD
-    # =========================================
+        full_name.press_sequentially("Jagan Mohan Rao")
+        observe("Typing updated name")
 
-    male_radio = page.get_by_role(
-        "radio",
-        name="Male",
-        exact=True
-    )
+        # 10. MOUSE INTERACTIONS
+        full_name.hover()
+        observe("Hovering over Full Name field")
 
-    male_radio.check()
+        full_name.dblclick()
+        observe("Double-clicking Full Name field")
 
-    print("5. Male selected:", male_radio.is_checked())
+        print("\n===== ALL INTERACTIONS COMPLETED =====")
 
-    # =========================================
-    # 6. CHECKBOX - CHECK METHOD
-    # =========================================
+        print("Browser will remain open for another 10 seconds.")
 
-    # Actual checkbox option on the website: Playwright
+        page.wait_for_timeout(10000)
 
-    playwright_checkbox = page.get_by_role(
-        "checkbox",
-        name="Playwright",
-        exact=True
-    )
+        browser.close()
+print("the loop is done...")
 
-    playwright_checkbox.check()
-
-    print(
-        "6. Playwright checkbox selected:",
-        playwright_checkbox.is_checked()
-    )
-
-    # =========================================
-    # 7. CHECKBOX - UNCHECK METHOD
-    # =========================================
-
-    playwright_checkbox.uncheck()
-
-    print(
-        "7. Playwright checkbox after uncheck:",
-        playwright_checkbox.is_checked()
-    )
-
-    # =========================================
-    # 8. DROPDOWN - SELECT_OPTION METHOD
-    # =========================================
-
-    country = page.get_by_label("Country")
-
-    country.select_option(label="India")
-
-    print(
-        "8. Selected country:",
-        country.locator("option:checked").inner_text()
-    )
-
-    # =========================================
-    # 9. KEYBOARD INTERACTIONS
-    # =========================================
-
-    full_name.fill("Jagan")
-
-    # Select all existing text
-    full_name.press("Control+A")
-
-    # Type new text character by character
-    full_name.press_sequentially("Jagan Mohan Rao")
-
-    print("9. Updated name:", full_name.input_value())
-
-    # =========================================
-    # 10. MOUSE INTERACTIONS
-    # =========================================
-
-    # Move mouse over Full Name field
-    full_name.hover()
-
-    print("10. Mouse hovered over Full Name field")
-
-    # Double-click Full Name field
-    full_name.dblclick()
-
-    print("Double-click performed")
-
-    # =========================================
-    # FINAL RESULTS
-    # =========================================
-
-    print("\n===== ALL INTERACTIONS COMPLETED =====")
-
-    page.wait_for_timeout(5000)
-
-    browser.close()
