@@ -59,7 +59,7 @@ with sync_playwright() as p:
         "https://targetqa.com/automation-practice-form"
     )
     print("URL assertion: PASSED")
-
+    
     print("\nAll assertions completed successfully!")
 
     # Keep browser open for 10 seconds
