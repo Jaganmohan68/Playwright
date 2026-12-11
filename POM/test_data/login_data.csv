@@ -1,0 +1,5 @@
+username,password,expected
+admin,admin123,success
+user123,wrong123,failure
+testuser,test123,failure
+,,validation_error

@@ -1,0 +1,20 @@
+
+{
+    "valid_login": {
+        "username": "admin",
+        "password": "admin123",
+        "expected": "success"
+    },
+
+    "invalid_login": {
+        "username": "user123",
+        "password": "wrong123",
+        "expected": "failure"
+    },
+
+    "empty_login": {
+        "username": "",
+        "password": "",
+        "expected": "validation_error"
+    }
+}
