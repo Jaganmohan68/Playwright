@@ -1,0 +1,7 @@
+2026-12-12 12:28:28,009 - INFO - Test execution started
+2026-12-12 12:28:28,009 - INFO - Opening application
+2026-12-12 12:28:28,009 - INFO - Entering username
+2026-12-12 12:28:28,009 - INFO - Entering password
+2026-12-12 12:28:28,009 - WARNING - This is a warning message
+2026-12-12 12:28:28,010 - ERROR - This is an error message
+2026-12-12 12:28:28,010 - INFO - Test execution completed

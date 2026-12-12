@@ -8,3 +8,4 @@ with open("POM/test_data/login_data.csv", "r") as file:
     for row in reader:
 
         print(row)
+        
