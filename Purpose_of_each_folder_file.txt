@@ -1,0 +1,17 @@
+4. Purpose of Each Folder and File
+Folder / File	Responsibility
+pages/	Contains page classes and locators.
+login_page.py	Contains login page locators and reusable methods.
+tests/	Contains actual test cases.
+test_login.py	Contains login automation test scenarios.
+test_data/	Stores test data.
+login_data.json	Stores valid and invalid login credentials.
+utils/	Contains helper functions and reusable utilities.
+reports/	Stores HTML test reports.
+logs/	Stores execution logs.
+conftest.py	Contains Pytest fixtures and browser setup.
+config.py	Stores application URL and browser configuration.
+logger_config.py	Contains logging configuration.
+pytest.ini	Contains Pytest settings.
+requirements.txt	Lists project dependencies.
+README.md	Contains project documentation.
