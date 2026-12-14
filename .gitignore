@@ -1,0 +1,16 @@
+﻿# Python virtual environments
+.venv/
+venv/
+
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Playwright browser downloads
+.playwright-browsers/
+**/.playwright-browsers/
+
+# Generated test output in any project folder
+**/logs/*.log
+**/reports/*.html
