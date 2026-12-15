@@ -1,0 +1,37 @@
+{
+    "valid_checkout": {
+        "first_name": "Jagan",
+        "last_name": "Mohan",
+        "postal_code": "500001"
+    },
+    "invalid_cases": [
+        {
+            "test_id": "empty_all_fields",
+            "first_name": "",
+            "last_name": "",
+            "postal_code": "",
+            "expected_error": "Error: First Name is required"
+        },
+        {
+            "test_id": "missing_first_name",
+            "first_name": "",
+            "last_name": "Mohan",
+            "postal_code": "500001",
+            "expected_error": "Error: First Name is required"
+        },
+        {
+            "test_id": "missing_last_name",
+            "first_name": "Jagan",
+            "last_name": "",
+            "postal_code": "500001",
+            "expected_error": "Error: Last Name is required"
+        },
+        {
+            "test_id": "missing_postal_code",
+            "first_name": "Jagan",
+            "last_name": "Mohan",
+            "postal_code": "",
+            "expected_error": "Error: Postal Code is required"
+        }
+    ]
+}
