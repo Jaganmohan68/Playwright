@@ -1,69 +1,59 @@
-import re
-from pathlib import Path
 
+import os
 import pytest
 from playwright.sync_api import sync_playwright
 
-from config import BROWSER, HEADLESS, SCREENSHOT_ON_FAILURE, SLOW_MO, TIMEOUT
-from logger_config import get_logger
+from config import BROWSER, HEADLESS, TIMEOUT
+from logger_config import logger
 
 
-logger = get_logger(__name__)
+@pytest.fixture
+def page(request):
+
+    os.makedirs("screenshots", exist_ok=True)
+
+    with sync_playwright() as playwright:
+
+        browser_type = getattr(playwright, BROWSER)
+
+        browser = browser_type.launch(headless=HEADLESS)
+
+        context = browser.new_context()
+
+        browser_page = context.new_page()
+
+        browser_page.set_default_timeout(TIMEOUT)
+
+        logger.info("Browser launched")
+
+        yield browser_page
+
+        # Capture screenshot if the test failed
+        if hasattr(request.node, "rep_call") and request.node.rep_call.failed:
+
+            screenshot_name = (
+                request.node.name.replace("/", "_").replace("\\", "_")
+                + ".png"
+            )
+
+            screenshot_path = os.path.join(
+                "screenshots", screenshot_name
+            )
+
+            browser_page.screenshot(path=screenshot_path, full_page=True)
+
+            logger.error("Failure screenshot saved: %s", screenshot_path)
+
+        context.close()
+        browser.close()
+
+        logger.info("Browser closed")
 
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-    """Expose each test phase result to fixtures for failure artifacts."""
+
     outcome = yield
-    setattr(item, f"rep_{call.when}", outcome.get_result())
+    report = outcome.get_result()
 
-
-@pytest.fixture(scope="function")
-def browser():
-    """Launch and tear down a Playwright browser instance per test."""
-    with sync_playwright() as playwright:
-        browser_type = getattr(playwright, BROWSER)
-        browser = browser_type.launch(
-            headless=HEADLESS,
-            slow_mo=SLOW_MO,
-        )
-        logger.info("Launched %s browser (headless=%s)", BROWSER, HEADLESS)
-
-        yield browser
-
-        browser.close()
-        logger.info("Closed browser")
-
-
-@pytest.fixture(scope="function")
-def context(browser):
-    """Create an isolated browser context per test."""
-    context = browser.new_context()
-
-    yield context
-
-    context.close()
-
-
-@pytest.fixture(scope="function")
-def page(context, request):
-    """Create a browser page and capture a screenshot if the test fails."""
-    page = context.new_page()
-    page.set_default_timeout(TIMEOUT)
-
-    logger.info("Started test: %s", request.node.nodeid)
-
-    yield page
-
-    report = getattr(request.node, "rep_call", None)
-    if SCREENSHOT_ON_FAILURE and report and report.failed:
-        screenshot_dir = Path(__file__).resolve().parent / "screenshots"
-        screenshot_dir.mkdir(parents=True, exist_ok=True)
-        safe_name = re.sub(r"[^A-Za-z0-9_.-]+", "_", request.node.nodeid)
-        screenshot_path = screenshot_dir / f"{safe_name}.png"
-        page.screenshot(path=str(screenshot_path), full_page=True)
-        logger.error("Test failed; screenshot saved to %s", screenshot_path)
-    elif report and report.passed:
-        logger.info("Test passed: %s", request.node.nodeid)
-
-    page.close()
+    setattr(item, "rep_" + report.when, report)

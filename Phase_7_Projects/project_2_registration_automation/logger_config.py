@@ -1,23 +1,31 @@
-"""Shared logging setup for the SauceDemo checkout form automation project."""
 
 import logging
-from pathlib import Path
+import os
+import sys
 
+os.makedirs("logs", exist_ok=True)
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-LOG_DIR = PROJECT_ROOT / "logs"
-LOG_DIR.mkdir(parents=True, exist_ok=True)
+logger = logging.getLogger("RegistrationAutomation")
+logger.setLevel(logging.INFO)
+logger.propagate = False
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
-    handlers=[
-        logging.FileHandler(LOG_DIR / "automation.log", encoding="utf-8"),
-        logging.StreamHandler(),
-    ],
-)
+if not logger.handlers:
 
+    file_handler = logging.FileHandler(
+        "logs/automation.log",
+        mode="a",
+        encoding="utf-8"
+    )
 
-def get_logger(name: str) -> logging.Logger:
-    """Return a named logger using the shared file and console handlers."""
-    return logging.getLogger(name)
+    console_handler = logging.StreamHandler(sys.stdout)
+
+    formatter = logging.Formatter(
+        "%(asctime)s - %(levelname)s - %(message)s"
+    )
+
+    file_handler.setFormatter(formatter)
+    console_handler.setFormatter(formatter)
+
+    logger.addHandler(file_handler)
+    logger.addHandler(console_handler)
+

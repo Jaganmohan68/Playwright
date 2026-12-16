@@ -1,0 +1,26 @@
+
+{
+    "valid_registration": {
+        "username": "jagan-registration-2026",
+        "password": "Test@12345",
+        "confirm_password": "Test@12345"
+    },
+
+    "password_mismatch": {
+        "username": "jagan-mismatch-2026",
+        "password": "Test@12345",
+        "confirm_password": "Wrong@12345"
+    },
+
+    "missing_username": {
+        "username": "",
+        "password": "Test@12345",
+        "confirm_password": "Test@12345"
+    },
+
+    "missing_password": {
+        "username": "jagan-missing-password-2026",
+        "password": "",
+        "confirm_password": ""
+    }
+}

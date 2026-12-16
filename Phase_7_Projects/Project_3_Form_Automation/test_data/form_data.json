@@ -1,0 +1,24 @@
+
+{
+    "valid_form": {
+        "first_name": "Jagan",
+        "last_name": "Mohan",
+        "email": "jagan.form@example.com",
+        "gender": "Male",
+        "mobile": "9876543210",
+        "date_of_birth": "15 May 2000",
+        "subject": "Maths",
+        "hobby": "Sports",
+        "address": "Vijayawada, Andhra Pradesh",
+        "state": "NCR",
+        "city": "Delhi"
+    },
+
+    "invalid_email": {
+        "first_name": "Jagan",
+        "last_name": "Mohan",
+        "email": "invalid-email",
+        "gender": "Male",
+        "mobile": "9876543210"
+    }
+}
